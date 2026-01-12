@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python勉強会 2026年1月 - HAGAKURE PROGRAMMING塾</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            height: 800px;
+            padding: 60px;
+            position: relative;
+            background: white;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #9DC88D;
+        }
+
+        .logo {
+            height: 50px;
+        }
+
+        .character {
+            position: absolute;
+            width: 80px;
+            opacity: 0.9;
+        }
+
+        .character.top-right {
+            top: 20px;
+            right: 20px;
+        }
+
+        .character.bottom-left {
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .character.bottom-right {
+            bottom: 20px;
+            right: 20px;
+        }
+
+        h1 {
+            font-size: 52px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 36px;
+            color: #34495e;
+            margin-bottom: 30px;
+            font-weight: bold;
+            border-left: 5px solid #9DC88D;
+            padding-left: 20px;
+        }
+
+        h3 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        p,
+        li {
+            font-size: 20px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        ul li::before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: #9DC88D;
+            font-size: 16px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .center-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .subtitle {
+            font-size: 28px;
+            color: #2c3e50;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .url-link {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+            border-bottom: 2px solid #9DC88D;
+            padding-bottom: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .url-link:hover {
+            color: #764ba2;
+            border-bottom-color: #667eea;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 20px 0;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .code-inline {
+            background: #ecf0f1;
+            color: #2c3e50;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+        }
+
+        .ac-badge {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 24px;
+            margin: 15px 0;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .nav-btn {
+            background: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            color: #667eea;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .page-indicator {
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .problem-link {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 10px 0;
+            border-bottom: 3px solid #9DC88D;
+        }
+
+        .problem-link:hover {
+            color: #764ba2;
+        }
+
+        .note {
+            font-size: 18px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Slide 1: タイトル -->
+        <div class="slide active">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <div class="center-content">
+                <h1>Python勉強会<br>2026年1月</h1>
+                <h2 style="border: none; text-align: center; padding: 0; font-size: 32px;">AtCoderやろうぜ2026！！</h2>
+            </div>
+            <img src="images/voice-samurai.png" alt="Samurai" class="character bottom-right">
+        </div>
+
+        <!-- Slide 2: この勉強会について -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <h2>この勉強会について</h2>
+            <p>Pythonでこんなことしてみた、出来た、ということを共有しながら、実務でのプログラミング利用について考える勉強会です。</p>
+            <p>ChatGPTの普及で自分でコードを書く機会が減ってきているため、基礎文法を忘れてしまわないようにするための会はできるだけ「<strong>自分の手でコードを書く時間</strong>」にしたいと考えています。
+            </p>
+            <p class="note">※Pythonの基礎文法がわかる、環境構築が出来ている前提で進めます。見学も大歓迎です。</p>
+            <img src="images/machi-musume.png" alt="Machi" class="character bottom-right">
+        </div>
+
+        <!-- Slide 3: 環境確認 -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <h2>環境確認</h2>
+            <div style="margin-top: 30px;">
+                <p><strong>画面オン、オフは自由です。</strong><br>（オンの方が多いほうが楽しいです。）</p>
+                <p style="margin-top: 25px;"><strong>音声オン、オフも自由です。</strong><br>どしどし発言してもらって大丈夫です。</p>
+                <p style="margin-top: 30px; font-size: 24px;">画面共有、見えてますか？</p>
+                <p style="margin-top: 20px; font-size: 24px;">音声、聞こえてますか？</p>
+            </div>
+            <img src="images/voice-ninja1.png" alt="Ninja" class="character bottom-right">
+        </div>
+
+        <!-- Slide 4: ZOOMの有償ライセンスについて -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <h2>ZOOMの有償ライセンスについて</h2>
+            <div class="highlight-box">
+                <p>佐賀県産業スマート化センターさまのコミュニティ補助にて、ZOOMの有償プランを提供いただいております。勉強会等の無い日は毎日自習室として解放しています。</p>
+                <p style="margin-top: 15px;">詳細はdojoチャンネルをご覧ください。</p>
+            </div>
+            <img src="images/voice-ninja2.png" alt="Ninja" class="character bottom-right">
+        </div>
+
+        <!-- Slide 5: 競技プログラミング -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <div class="center-content">
+                <h2 style="border: none; padding: 0;">競技プログラミング、<br>AtCoderをやっていこうと思います。</h2>
+                <h3 style="margin-top: 40px;">競技プログラミングとは</h3>
+            </div>
+            <img src="images/voice-samurai.png" alt="Samurai" class="character bottom-right">
+        </div>
+
+        <!-- Slide 6: AtCoderを始める -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <h2>数多ある競技プログラミングの中で、</h2>
+            <p style="font-size: 24px; margin-top: 20px;">今回はAtCoderをやっていきます。</p>
+            <div style="margin-top: 40px;">
+                <p style="font-size: 26px;"><strong>まずは登録（<a href="https://atcoder.jp/" target="_blank"
+                            class="url-link">AtCoder</a>）</strong></p>
+                <p style="font-size: 26px; margin-top: 30px;"><a href="https://kenkoooo.com/atcoder/" target="_blank"
+                        class="url-link">AtCoder Problem</a>にも登録<br><span style="font-size: 20px;">（強く推奨）</span></p>
+            </div>
+            <img src="images/machi-musume.png" alt="Machi" class="character bottom-right">
+        </div>
+
+        <!-- Slide 7: 課題1 - 問題提示 -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <div class="center-content">
+                <h2 style="border: none; padding: 0;">まず解いてみましょう。</h2>
+                <a href="https://atcoder.jp/contests/abc178/tasks/abc178_a" target="_blank" class="problem-link">ABC-178
+                    A - Not</a>
+                <a href="https://colab.research.google.com/" target="_blank" class="problem-link"
+                    style="font-size: 22px; margin-top: 10px;">Google Colaboratory</a>
+                <p class="note" style="margin-top: 20px;">※Pythonが書ければなんでもよいです。</p>
+            </div>
+            <img src="images/voice-ninja1.png" alt="Ninja" class="character bottom-left">
+        </div>
+
+        <!-- Slide 8: 課題1 - 解答例1 -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <h2>解答例</h2>
+            <pre class="code-block">x = int(input())
+if x == 0:
+    print(1)
+else:
+    print(0)</pre>
+            <img src="images/voice-ninja2.png" alt="Ninja" class="character bottom-right">
+        </div>
+
+        <!-- Slide 9: 課題1 - AC表示 -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <h2>解答例</h2>
+            <pre class="code-block">x = int(input())
+if x == 0:
+    print(1)
+else:
+    print(0)</pre>
+            <div style="text-align: center; margin-top: 30px;">
+                <div class="ac-badge">AC</div>
+            </div>
+            <img src="images/voice-ninja1.png" alt="Ninja" class="character bottom-right">
+        </div>
+
+        <!-- Slide 10: 課題1 - ACマークの喜び -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <h2>解答例</h2>
+            <pre class="code-block">x = int(input())
+if x == 0:
+    print(1)
+else:
+    print(0)</pre>
+            <div style="text-align: center; margin-top: 30px;">
+                <div class="ac-badge">AC</div>
+                <p style="margin-top: 20px; font-size: 24px; font-weight: bold;">この「AC」マークを見ると、<br>脳から汁が出るようになります。</p>
+            </div>
+            <img src="images/voice-samurai.png" alt="Samurai" class="character bottom-right">
+        </div>
+
+        <!-- Slide 11: 課題1 - ワンライナー -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <h2>解答例</h2>
+            <pre class="code-block">print(1) if input() == "0" else print(0)</pre>
+            <p style="margin-top: 30px; font-size: 24px;">一行解答に拘ってみるのも楽しみ方の一つです。</p>
+            <img src="images/machi-musume.png" alt="Machi" class="character bottom-right">
+        </div>
+
+        <!-- Slide 12: 課題1 - おまけ -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <h2>解答例（おまけ）</h2>
+            <p>Pythonではbooleanをintに変換できる<br><span class="code-inline">(True = 1 False = 0)</span>ので、</p>
+            <pre class="code-block" style="margin-top: 20px;">print(1) if input() else print(0)
+
+print(0 if int(input()) else 1)
+
+print(int(not int(input())))</pre>
+            <p style="margin-top: 20px; font-size: 22px;">ここまで短くすることも可能（自己満足）</p>
+            <img src="images/voice-ninja1.png" alt="Ninja" class="character bottom-right">
+        </div>
+
+        <!-- Slide 13: 課題2 - 問題提示 -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <div class="center-content">
+                <h2 style="border: none; padding: 0;">もう一問。</h2>
+                <p style="font-size: 24px; margin-top: 20px;">入力受け取りにコツがいるやつ</p>
+                <a href="https://atcoder.jp/contests/abc212/tasks/abc212_a" target="_blank" class="problem-link"
+                    style="margin-top: 40px;">ABC-212 A - Alloy</a>
+            </div>
+            <img src="images/voice-ninja2.png" alt="Ninja" class="character bottom-right">
+        </div>
+
+        <!-- Slide 14: 課題2 - 解答例 -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <h2>解答例</h2>
+            <pre class="code-block">A, B = map(int, input().split())
+if 0 < A and B == 0:
+    print("Gold")
+elif A == 0 and 0 < B:
+    print("Silver")
+else:
+    print("Alloy")</pre>
+            <img src="images/voice-samurai.png" alt="Samurai" class="character bottom-right">
+        </div>
+
+        <!-- Slide 15: 課題2 - AC表示 -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <h2>解答例</h2>
+            <pre class="code-block">A, B = map(int, input().split())
+if 0 < A and B == 0:
+    print("Gold")
+elif A == 0 and 0 < B:
+    print("Silver")
+else:
+    print("Alloy")</pre>
+            <div style="text-align: center; margin-top: 30px;">
+                <div class="ac-badge">AC</div>
+            </div>
+            <img src="images/machi-musume.png" alt="Machi" class="character bottom-right">
+        </div>
+
+        <!-- Slide 16: 課題3 - 問題提示 -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <div class="center-content">
+                <h2 style="border: none; padding: 0;">もう一問。</h2>
+                <p style="font-size: 24px; margin-top: 20px;">A問題なのに難しい（汗）</p>
+                <a href="https://atcoder.jp/contests/abc308/tasks/abc308_a" target="_blank" class="problem-link"
+                    style="margin-top: 40px;">ABC-308 A - New Scheme</a>
+            </div>
+            <img src="images/voice-ninja1.png" alt="Ninja" class="character bottom-left">
+        </div>
+
+        <!-- Slide 17: 課題3 - 解答例 -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <h2>解答例</h2>
+            <pre class="code-block">S = [*map(int, input().split())]
+if S != sorted(S):
+    print("No")
+elif S[0] < 100 or S[-1] > 675:
+    print("No")
+elif all(x % 25 == 0 for x in S):
+    print("Yes")
+else:
+    print("No")</pre>
+            <img src="images/voice-ninja2.png" alt="Ninja" class="character bottom-right">
+        </div>
+
+        <!-- Slide 18: 課題3 - AC表示 -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <h2>解答例</h2>
+            <pre class="code-block">S = [*map(int, input().split())]
+if S != sorted(S):
+    print("No")
+elif S[0] < 100 or S[-1] > 675:
+    print("No")
+elif all(x % 25 == 0 for x in S):
+    print("Yes")
+else:
+    print("No")</pre>
+            <div style="text-align: center; margin-top: 30px;">
+                <div class="ac-badge">AC</div>
+                <p style="margin-top: 20px; font-size: 24px; font-weight: bold;">脳から汁出たでしょ^^</p>
+            </div>
+            <img src="images/voice-samurai.png" alt="Samurai" class="character bottom-right">
+        </div>
+
+        <!-- Slide 19: 楽しみ方 -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <h2>楽しみ方はいろいろ</h2>
+            <ul style="margin-top: 30px;">
+                <li style="font-size: 22px; margin-bottom: 20px;">ほぼ毎週土曜日開催、<br>AtCoder Beginner Contest</li>
+                <li style="font-size: 22px; margin-bottom: 20px;">毎日解くことで、ランクが上がる、Longest Streak</li>
+                <li style="font-size: 22px;">自分で問題を作るなんてのも</li>
+            </ul>
+            <img src="images/machi-musume.png" alt="Machi" class="character bottom-right">
+        </div>
+
+        <!-- Slide 20: みんなでやりましょう -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <div class="center-content">
+                <h2 style="border: none; padding: 0; text-align: center;">みんなでやりましょう</h2>
+                <div style="margin-top: 40px;">
+                    <p style="font-size: 24px; text-align: center; line-height: 2;">
+                        難しい問題が解けたら、<br>是非Pythonチャンネルあたりで<br>ドヤりましょう！！</p>
+                    <p style="font-size: 24px; text-align: center; margin-top: 30px; line-height: 2;">
+                        どうしても解けなかったら、<br>共有してみんなで考えましょう！</p>
+                </div>
+            </div>
+            <img src="images/voice-ninja1.png" alt="Ninja" class="character bottom-left">
+        </div>
+
+        <!-- Slide 21: 終了 -->
+        <div class="slide">
+            <div class="header">
+                <img src="images/logo.png" alt="HAGAKURE PROGRAMMING" class="logo">
+            </div>
+            <div class="center-content">
+                <h1 style="font-size: 56px;">ご覧いただき<br>ありがとうございました。</h1>
+            </div>
+            <img src="images/voice-samurai.png" alt="Samurai" class="character bottom-left">
+            <img src="images/machi-musume.png" alt="Machi" class="character bottom-right">
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">◀ 前へ</button>
+            <span class="page-indicator">
+                <span id="currentSlide">1</span> / <span id="totalSlides">21</span>
+            </span>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">次へ ▶</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = document.querySelectorAll('.slide').length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            if (n > totalSlides) {
+                currentSlide = totalSlides;
+            }
+            if (n < 1) {
+                currentSlide = 1;
+            }
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+
+            document.getElementById('currentSlide').textContent = currentSlide;
+
+            // ボタンの有効/無効化
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+        }
+
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+
+        // キーボードナビゲーション
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // 初期表示
+        showSlide(currentSlide);
+    </script>
+</body>
+
+</html>
